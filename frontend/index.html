@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Kamaldeep Singh — Cloud Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+:root{--bg:#080810;--bg2:#0e0e1a;--bg3:#13131f;--purple:#8b5cf6;--purple-light:#a78bfa;--purple-dim:#6d28d9;--purple-glow:rgba(139,92,246,0.15);--purple-border:rgba(139,92,246,0.3);--text:#f0eeff;--text-muted:#9991bb;--text-dim:#5a5375;--white:#ffffff;--card:rgba(255,255,255,0.03);--card-border:rgba(255,255,255,0.07);}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'DM Mono',monospace;overflow-x:hidden;cursor:none;}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:1;opacity:0.4;}
+body::after{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(139,92,246,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(139,92,246,0.03) 1px,transparent 1px);background-size:60px 60px;pointer-events:none;z-index:0;}
+
+/* CURSOR */
+.cursor{width:12px;height:12px;background:var(--purple);border-radius:50%;position:fixed;pointer-events:none;z-index:9999;transition:transform 0.1s ease;mix-blend-mode:screen;}
+.cursor-ring{width:36px;height:36px;border:1px solid var(--purple-border);border-radius:50%;position:fixed;pointer-events:none;z-index:9998;transition:all 0.15s ease;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:18px 48px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--card-border);background:rgba(8,8,16,0.85);backdrop-filter:blur(20px);}
+.nav-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem;color:var(--white);}
+.nav-logo span{color:var(--purple);}
+.nav-links{display:flex;gap:28px;list-style:none;}
+.nav-links a{color:var(--text-muted);text-decoration:none;font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;transition:color 0.2s;cursor:none;}
+.nav-links a:hover{color:var(--purple-light);}
+.nav-cta{background:var(--purple-glow)!important;border:1px solid var(--purple-border);color:var(--purple-light)!important;padding:7px 18px;border-radius:4px;}
+.nav-cta:hover{background:var(--purple)!important;color:white!important;}
+
+section{position:relative;z-index:2;}
+
+/* SHARED SECTION BOX WRAPPER */
+.section-box{background:var(--card);border:1px solid var(--card-border);border-radius:20px;padding:48px;transition:border-color 0.4s,box-shadow 0.4s;position:relative;overflow:hidden;}
+.section-box::before{content:'';position:absolute;inset:0;border-radius:20px;background:radial-gradient(circle at 80% 20%,rgba(139,92,246,0.05),transparent 60%);pointer-events:none;}
+.section-box:hover{border-color:var(--purple-border);box-shadow:0 0 60px rgba(139,92,246,0.07);}
+
+/* SECTION LABEL + TITLE */
+.section-label{font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--purple);margin-bottom:16px;display:flex;align-items:center;gap:12px;}
+.section-label::before{content:'';width:24px;height:1px;background:var(--purple);}
+.section-title{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(1.8rem,3.5vw,2.6rem);line-height:1.1;letter-spacing:-0.02em;color:var(--white);margin-bottom:32px;}
+
+/* HERO */
+#hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:120px 48px 80px;overflow:hidden;}
+.hero-glow{position:absolute;width:700px;height:700px;background:radial-gradient(circle,rgba(139,92,246,0.1) 0%,transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;animation:pulse 4s ease-in-out infinite;}
+@keyframes pulse{0%,100%{opacity:0.6;transform:translate(-50%,-50%) scale(1);}50%{opacity:1;transform:translate(-50%,-50%) scale(1.1);}}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;background:var(--purple-glow);border:1px solid var(--purple-border);padding:6px 16px;border-radius:100px;font-size:0.7rem;color:var(--purple-light);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:32px;width:fit-content;animation:fadeUp 0.6s ease both;}
+.hero-tag::before{content:'';width:6px;height:6px;background:var(--purple);border-radius:50%;animation:blink 1.5s ease-in-out infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0.3;}}
+.hero-name{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(3.5rem,8vw,7rem);line-height:0.95;letter-spacing:-0.03em;color:var(--white);animation:fadeUp 0.6s ease 0.1s both;}
+.hero-name .hollow{-webkit-text-stroke:2px var(--purple);color:transparent;}
+.hero-role{font-size:clamp(0.88rem,2vw,1rem);color:var(--text-muted);margin-top:24px;animation:fadeUp 0.6s ease 0.2s both;}
+.hero-role span{color:var(--purple-light);}
+.hero-desc{max-width:520px;font-size:0.87rem;line-height:1.85;color:var(--text-muted);margin-top:14px;animation:fadeUp 0.6s ease 0.3s both;}
+.hero-actions{display:flex;gap:16px;margin-top:36px;flex-wrap:wrap;animation:fadeUp 0.6s ease 0.4s both;}
+.btn-primary{background:var(--purple);color:white;padding:13px 30px;border-radius:6px;font-size:0.78rem;letter-spacing:0.08em;text-transform:uppercase;font-family:'DM Mono',monospace;transition:all 0.2s;border:none;cursor:none;}
+.btn-primary:hover{background:var(--purple-light);transform:translateY(-2px);box-shadow:0 12px 40px rgba(139,92,246,0.4);}
+.btn-secondary{background:transparent;color:var(--text-muted);padding:13px 30px;border-radius:6px;font-size:0.78rem;letter-spacing:0.08em;text-transform:uppercase;font-family:'DM Mono',monospace;border:1px solid var(--card-border);transition:all 0.2s;cursor:none;}
+.btn-secondary:hover{border-color:var(--purple-border);color:var(--purple-light);}
+.hero-stats{display:flex;gap:48px;margin-top:64px;padding-top:40px;border-top:1px solid var(--card-border);animation:fadeUp 0.6s ease 0.5s both;flex-wrap:wrap;}
+.stat-num{font-family:'Syne',sans-serif;font-weight:800;font-size:2rem;color:var(--white);}
+.stat-num span{color:var(--purple);}
+.stat-label{font-size:0.67rem;color:var(--text-dim);letter-spacing:0.1em;text-transform:uppercase;margin-top:4px;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+
+/* ABOUT BOX */
+#about{padding:40px 48px;border-top:1px solid var(--card-border);}
+.about-inner{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;}
+.about-text{font-size:0.87rem;line-height:1.9;color:var(--text-muted);}
+.about-text p{margin-bottom:14px;}
+
+/* AWS badge pill row inside about */
+.badge-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px;}
+.badge-pill{background:rgba(139,92,246,0.08);border:1px solid rgba(139,92,246,0.2);color:var(--text-dim);padding:3px 10px;border-radius:100px;font-size:0.66rem;letter-spacing:0.05em;}
+
+.about-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.about-card{background:rgba(255,255,255,0.02);border:1px solid var(--card-border);border-radius:12px;padding:22px;transition:all 0.3s;position:relative;overflow:hidden;cursor:none;}
+.about-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--purple),transparent);opacity:0;transition:opacity 0.3s;}
+.about-card:hover{border-color:var(--purple-border);background:rgba(139,92,246,0.06);transform:translateY(-3px);box-shadow:0 16px 40px rgba(0,0,0,0.3);}
+.about-card:hover::before{opacity:1;}
+.card-icon{font-size:1.4rem;margin-bottom:10px;}
+.card-title{font-family:'Syne',sans-serif;font-weight:700;font-size:0.82rem;color:var(--white);margin-bottom:5px;}
+.card-text{font-size:0.73rem;color:var(--text-dim);line-height:1.6;}
+
+/* SKILLS BOX */
+#skills{padding:40px 48px;}
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;}
+.skill-category{background:rgba(255,255,255,0.02);border:1px solid var(--card-border);border-radius:12px;padding:24px;transition:all 0.3s;cursor:none;}
+.skill-category:hover{border-color:var(--purple-border);background:rgba(139,92,246,0.06);transform:translateY(-3px);box-shadow:0 16px 40px rgba(0,0,0,0.25);}
+.skill-cat-title{font-family:'Syne',sans-serif;font-weight:700;font-size:0.75rem;color:var(--purple-light);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:14px;}
+.skill-tags{display:flex;flex-wrap:wrap;gap:7px;}
+.skill-tag{background:rgba(255,255,255,0.04);border:1px solid var(--card-border);color:var(--text-muted);padding:4px 10px;border-radius:4px;font-size:0.7rem;transition:all 0.2s;}
+.skill-tag:hover{background:var(--purple-glow);border-color:var(--purple-border);color:var(--purple-light);}
+
+/* EXPERIENCE BOX */
+#experience{padding:40px 48px;}
+.timeline{position:relative;padding-left:36px;}
+.timeline::before{content:'';position:absolute;left:0;top:8px;bottom:8px;width:2px;background:linear-gradient(to bottom,var(--purple),rgba(139,92,246,0.1));}
+.timeline-item{position:relative;margin-bottom:32px;opacity:0;transform:translateX(-20px);transition:opacity 0.6s ease,transform 0.6s ease;}
+.timeline-item:last-child{margin-bottom:0;}
+.timeline-item.tl-visible{opacity:1;transform:translateX(0);}
+.timeline-dot{position:absolute;left:-43px;top:18px;width:14px;height:14px;background:var(--bg);border:2px solid var(--purple);border-radius:50%;}
+.timeline-item.tl-visible .timeline-dot{animation:dotPop 0.4s ease 0.2s both;}
+@keyframes dotPop{0%{transform:scale(0);}60%{transform:scale(1.4);box-shadow:0 0 0 8px rgba(139,92,246,0.15);}100%{transform:scale(1);}}
+.tl-card{background:rgba(255,255,255,0.02);border:1px solid var(--card-border);border-radius:14px;padding:28px;transition:all 0.3s;position:relative;overflow:hidden;}
+.tl-card::after{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(to bottom,var(--purple),var(--purple-dim));opacity:0;transition:opacity 0.3s;}
+.tl-card:hover{border-color:var(--purple-border);background:rgba(139,92,246,0.05);box-shadow:0 20px 50px rgba(0,0,0,0.4);}
+.tl-card:hover::after{opacity:1;}
+.tl-top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;margin-bottom:14px;}
+.tl-date{font-size:0.65rem;color:var(--purple);letter-spacing:0.1em;text-transform:uppercase;background:var(--purple-glow);border:1px solid var(--purple-border);padding:3px 11px;border-radius:100px;white-space:nowrap;}
+.tl-role{font-family:'Syne',sans-serif;font-weight:700;font-size:1.05rem;color:var(--white);}
+.tl-company{font-size:0.76rem;color:var(--text-muted);margin-top:2px;}
+.tl-points{list-style:none;display:flex;flex-direction:column;gap:8px;}
+.tl-points li{font-size:0.78rem;color:var(--text-muted);line-height:1.7;padding-left:18px;position:relative;}
+.tl-points li::before{content:'→';position:absolute;left:0;color:var(--purple);}
+
+/* PROJECTS BOX */
+#projects{padding:40px 48px;}
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;}
+.project-card{background:rgba(255,255,255,0.02);border:1px solid var(--card-border);border-radius:14px;padding:28px;transition:all 0.4s cubic-bezier(0.34,1.56,0.64,1);position:relative;overflow:hidden;cursor:none;opacity:0;transform:translateY(28px);}
+.project-card.pc-visible{opacity:1;transform:translateY(0);}
+.project-card:hover{border-color:var(--purple-border);background:rgba(139,92,246,0.06);transform:translateY(-7px) scale(1.02);box-shadow:0 28px 60px rgba(0,0,0,0.5);}
+.project-card::before{content:'Explore →';position:absolute;bottom:14px;right:18px;font-size:0.62rem;color:var(--purple);opacity:0;transition:opacity 0.3s;letter-spacing:0.08em;}
+.project-card:hover::before{opacity:1;}
+.project-num{font-family:'Syne',sans-serif;font-size:3rem;font-weight:800;color:rgba(139,92,246,0.07);position:absolute;top:10px;right:16px;line-height:1;}
+.project-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px;}
+.project-tag{font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--purple-light);background:var(--purple-glow);border:1px solid var(--purple-border);padding:3px 9px;border-radius:3px;}
+.project-title{font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;color:var(--white);margin-bottom:8px;line-height:1.3;}
+.project-desc{font-size:0.76rem;color:var(--text-muted);line-height:1.7;}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.88);backdrop-filter:blur(16px);z-index:1000;display:none;align-items:center;justify-content:center;padding:24px;}
+.modal-overlay.open{display:flex;animation:fadeIn 0.2s ease;}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+.modal{background:var(--bg2);border:1px solid var(--purple-border);border-radius:24px;max-width:580px;width:100%;max-height:88vh;overflow-y:auto;position:relative;animation:modalPop 0.35s cubic-bezier(0.34,1.56,0.64,1);}
+@keyframes modalPop{from{opacity:0;transform:scale(0.8) translateY(30px);}to{opacity:1;transform:scale(1) translateY(0);}}
+.modal-header{padding:32px 32px 0;position:relative;}
+.modal-close{position:absolute;top:14px;right:14px;background:var(--card);border:1px solid var(--card-border);color:var(--text-muted);width:32px;height:32px;border-radius:50%;cursor:none;font-size:0.85rem;display:flex;align-items:center;justify-content:center;transition:all 0.2s;}
+.modal-close:hover{background:var(--purple-glow);border-color:var(--purple-border);color:var(--purple-light);}
+.modal-tags{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px;}
+.modal-tag{font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--purple-light);background:var(--purple-glow);border:1px solid var(--purple-border);padding:3px 10px;border-radius:3px;}
+.modal-title{font-family:'Syne',sans-serif;font-weight:800;font-size:1.5rem;color:var(--white);line-height:1.2;}
+.modal-video{margin:20px 32px;background:var(--bg3);border:1px solid var(--card-border);border-radius:12px;height:180px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--text-dim);font-size:0.76rem;position:relative;overflow:hidden;}
+.modal-video::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 60%,rgba(139,92,246,0.07),transparent 70%);}
+.play-btn{width:48px;height:48px;background:var(--purple-glow);border:1px solid var(--purple-border);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--purple-light);font-size:1.2rem;transition:all 0.3s;cursor:none;}
+.play-btn:hover{background:var(--purple);color:white;transform:scale(1.1);}
+.modal-body{padding:4px 32px 32px;}
+.modal-desc{font-size:0.83rem;color:var(--text-muted);line-height:1.8;margin-bottom:18px;}
+.modal-points{list-style:none;display:flex;flex-direction:column;gap:9px;}
+.modal-points li{font-size:0.79rem;color:var(--text-muted);line-height:1.6;padding-left:18px;position:relative;}
+.modal-points li::before{content:'◆';position:absolute;left:0;color:var(--purple);font-size:0.43rem;top:6px;}
+
+/* CERTS BOX — clean, real certs only */
+#certifications{padding:40px 48px;}
+.certs-note{font-size:0.75rem;color:var(--text-dim);margin-bottom:28px;line-height:1.6;}
+.certs-note span{color:var(--purple-light);}
+.real-certs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;}
+.real-cert{background:rgba(255,255,255,0.02);border:1px solid var(--card-border);border-radius:14px;padding:24px;display:flex;gap:16px;align-items:flex-start;transition:all 0.3s;cursor:none;position:relative;overflow:hidden;}
+.real-cert::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--purple),transparent);opacity:0;transition:opacity 0.3s;}
+.real-cert:hover{border-color:var(--purple-border);background:rgba(139,92,246,0.06);transform:translateY(-3px);box-shadow:0 16px 40px rgba(0,0,0,0.3);}
+.real-cert:hover::before{opacity:1;}
+.cert-icon-box{width:42px;height:42px;background:var(--purple-glow);border:1px solid var(--purple-border);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;}
+.cert-name{font-family:'Syne',sans-serif;font-weight:700;font-size:0.82rem;color:var(--white);margin-bottom:4px;line-height:1.4;}
+.cert-meta{font-size:0.68rem;color:var(--purple-light);}
+.cert-status{display:inline-flex;align-items:center;gap:5px;margin-top:6px;font-size:0.65rem;color:var(--text-dim);background:rgba(255,255,255,0.03);border:1px solid var(--card-border);padding:2px 9px;border-radius:100px;}
+.cert-status.planned{color:#f59e0b;border-color:rgba(245,158,11,0.3);}
+.cert-status.earned{color:#4ade80;border-color:rgba(74,222,128,0.3);}
+
+/* EDUCATION BOX */
+#education{padding:40px 48px;}
+.edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+.edu-card{background:rgba(255,255,255,0.02);border:1px solid var(--card-border);border-radius:14px;padding:32px;transition:all 0.3s;position:relative;overflow:hidden;cursor:none;}
+.edu-card::after{content:'';position:absolute;bottom:0;right:0;width:100px;height:100px;background:radial-gradient(circle,var(--purple-glow),transparent);border-radius:50%;pointer-events:none;}
+.edu-card:hover{border-color:var(--purple-border);background:rgba(139,92,246,0.05);transform:translateY(-3px);box-shadow:0 16px 40px rgba(0,0,0,0.3);}
+.edu-degree{font-family:'Syne',sans-serif;font-weight:700;font-size:0.92rem;color:var(--white);margin-bottom:7px;line-height:1.4;}
+.edu-school{font-size:0.77rem;color:var(--purple-light);margin-bottom:3px;}
+.edu-date{font-size:0.68rem;color:var(--text-dim);margin-bottom:14px;}
+.edu-gpa{display:inline-flex;align-items:center;gap:6px;background:var(--purple-glow);border:1px solid var(--purple-border);color:var(--purple-light);padding:3px 11px;border-radius:4px;font-size:0.68rem;}
+.edu-notes{margin-top:14px;font-size:0.75rem;color:var(--text-muted);line-height:1.7;}
+
+/* CONTACT BOX */
+#contact{padding:40px 48px;}
+.contact-inner{text-align:center;max-width:560px;margin:0 auto;}
+.contact-links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:36px;}
+.contact-link{display:flex;align-items:center;gap:9px;background:rgba(255,255,255,0.02);border:1px solid var(--card-border);color:var(--text-muted);text-decoration:none;padding:11px 22px;border-radius:8px;font-size:0.76rem;transition:all 0.2s;cursor:none;}
+.contact-link:hover{border-color:var(--purple-border);color:var(--purple-light);background:var(--purple-glow);transform:translateY(-2px);}
+
+/* SECTION SPACING */
+.section-wrap{padding:48px 48px 0;}
+.section-wrap+.section-wrap{padding-top:32px;}
+
+/* CHAT */
+#chat-toggle{position:fixed;bottom:28px;right:28px;z-index:500;background:var(--purple);border:none;border-radius:50%;width:58px;height:58px;display:flex;align-items:center;justify-content:center;cursor:none;box-shadow:0 8px 32px rgba(139,92,246,0.5);transition:all 0.3s;animation:bounceIn 0.6s ease 1s both;}
+@keyframes bounceIn{0%{transform:scale(0);opacity:0;}60%{transform:scale(1.15);}100%{transform:scale(1);opacity:1;}}
+#chat-toggle:hover{transform:scale(1.1);box-shadow:0 12px 40px rgba(139,92,246,0.7);}
+#chat-toggle svg{width:24px;height:24px;fill:white;}
+#chat-window{position:fixed;bottom:96px;right:28px;width:360px;height:510px;background:var(--bg2);border:1px solid var(--purple-border);border-radius:20px;z-index:500;display:none;flex-direction:column;overflow:hidden;box-shadow:0 32px 80px rgba(0,0,0,0.6);}
+#chat-window.open{display:flex;animation:slideUp 0.3s ease;}
+@keyframes slideUp{from{opacity:0;transform:translateY(20px) scale(0.95);}to{opacity:1;transform:translateY(0) scale(1);}}
+.chat-header{padding:18px 22px;border-bottom:1px solid var(--card-border);display:flex;align-items:center;gap:12px;background:var(--bg3);}
+.chat-avatar{width:34px;height:34px;background:var(--purple);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.95rem;flex-shrink:0;}
+.chat-header-name{font-family:'Syne',sans-serif;font-weight:700;font-size:0.83rem;color:var(--white);}
+.chat-status{font-size:0.65rem;color:var(--purple-light);display:flex;align-items:center;gap:5px;margin-top:2px;}
+.status-dot{width:5px;height:5px;background:#4ade80;border-radius:50%;animation:blink 1.5s ease-in-out infinite;}
+.chat-close{background:none;border:none;color:var(--text-dim);cursor:none;font-size:1rem;padding:4px;transition:color 0.2s;margin-left:auto;}
+.chat-close:hover{color:var(--text);}
+.chat-messages{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:12px;scrollbar-width:thin;scrollbar-color:var(--purple-dim) transparent;}
+.msg{max-width:85%;animation:msgIn 0.3s ease;}
+@keyframes msgIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+.msg.bot{align-self:flex-start;}
+.msg.user{align-self:flex-end;}
+.msg-bubble{padding:10px 14px;border-radius:12px;font-size:0.77rem;line-height:1.6;}
+.msg.bot .msg-bubble{background:var(--bg3);border:1px solid var(--card-border);color:var(--text);border-bottom-left-radius:4px;}
+.msg.user .msg-bubble{background:var(--purple);color:white;border-bottom-right-radius:4px;}
+.chat-chips{display:flex;flex-wrap:wrap;gap:5px;padding:0 16px 10px;}
+.chip{background:var(--purple-glow);border:1px solid var(--purple-border);color:var(--purple-light);padding:4px 10px;border-radius:100px;font-size:0.67rem;cursor:none;transition:all 0.2s;}
+.chip:hover{background:var(--purple);color:white;border-color:var(--purple);}
+.chat-input-row{display:flex;gap:9px;padding:13px 16px;border-top:1px solid var(--card-border);background:var(--bg3);}
+.chat-input{flex:1;background:var(--bg);border:1px solid var(--card-border);border-radius:7px;padding:8px 12px;color:var(--text);font-family:'DM Mono',monospace;font-size:0.74rem;outline:none;transition:border-color 0.2s;}
+.chat-input:focus{border-color:var(--purple-border);}
+.chat-input::placeholder{color:var(--text-dim);}
+.chat-send{background:var(--purple);border:none;border-radius:7px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;cursor:none;transition:background 0.2s;flex-shrink:0;}
+.chat-send:hover{background:var(--purple-light);}
+.chat-send svg{width:14px;height:14px;fill:white;}
+.typing{display:flex;gap:4px;align-items:center;padding:9px 13px;}
+.typing span{width:5px;height:5px;background:var(--text-dim);border-radius:50%;animation:ta 1.2s ease-in-out infinite;}
+.typing span:nth-child(2){animation-delay:0.2s;}
+.typing span:nth-child(3){animation-delay:0.4s;}
+@keyframes ta{0%,100%{transform:translateY(0);opacity:0.4;}50%{transform:translateY(-4px);opacity:1;}}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(28px);transition:all 0.7s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+/* FOOTER */
+footer{padding:28px 48px;border-top:1px solid var(--card-border);display:flex;justify-content:space-between;align-items:center;position:relative;z-index:2;}
+.footer-text{font-size:0.68rem;color:var(--text-dim);}
+.footer-text span{color:var(--purple);}
+.visitor-badge{display:flex;align-items:center;gap:7px;background:var(--card);border:1px solid var(--card-border);padding:5px 14px;border-radius:100px;font-size:0.68rem;color:var(--text-muted);}
+.visitor-badge b{color:var(--purple-light);}
+
+@media(max-width:768px){
+  nav{padding:14px 20px;}.nav-links{display:none;}
+  #hero{padding:100px 20px 60px;}
+  .section-wrap{padding:28px 20px 0;}
+  .section-box{padding:28px 20px;}
+  .about-inner{grid-template-columns:1fr;gap:32px;}
+  .hero-stats{gap:20px;}
+  .edu-grid{grid-template-columns:1fr;}
+  #chat-window{width:calc(100vw - 28px);right:14px;}
+  footer{padding:18px 20px;flex-direction:column;gap:10px;text-align:center;}
+}
+</style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav>
+  <div class="nav-logo">KS<span>.</span></div>
+  <ul class="nav-links">
+    <li><a href="#" onclick="goTo('about');return false;">About</a></li>
+    <li><a href="#" onclick="goTo('skills');return false;">Skills</a></li>
+    <li><a href="#" onclick="goTo('experience');return false;">Experience</a></li>
+    <li><a href="#" onclick="goTo('projects');return false;">Projects</a></li>
+    <li><a href="#" onclick="goTo('certifications');return false;">Certs</a></li>
+    <li><a href="#" onclick="goTo('contact');return false;">Contact</a></li>
+    <li><a href="#" class="nav-cta" onclick="openChat();return false;">Chat with me</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-tag">Available for cloud roles</div>
+  <h1 class="hero-name">Kamal<br/><span class="hollow">deep</span></h1>
+  <p class="hero-role"><span>Cloud Engineer</span> · Full Stack Developer · DevOps Enthusiast</p>
+  <p class="hero-desc">Honours CS student specializing in Cloud Computing at Sheridan College. Building scalable systems on AWS, automating everything, and shipping real products.</p>
+  <div class="hero-actions">
+    <button class="btn-primary" onclick="goTo('projects')">View my work</button>
+    <button class="btn-secondary" onclick="goTo('contact')">Get in touch</button>
+  </div>
+  <div class="hero-stats">
+    <div><div class="stat-num">3.5<span>+</span></div><div class="stat-label">GPA</div></div>
+    <div><div class="stat-num">5<span>+</span></div><div class="stat-label">Projects</div></div>
+    <div><div class="stat-num">3<span>+</span></div><div class="stat-label">Cloud Platforms</div></div>
+    <div><div class="stat-num">9<span>+</span></div><div class="stat-label">AWS Badges</div></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<div class="section-wrap" id="about">
+  <div class="section-box reveal">
+    <div class="section-label">About me</div>
+    <h2 class="section-title">Building the cloud,<br/>one service at a time</h2>
+    <div class="about-inner">
+      <div>
+        <div class="about-text">
+          <p>I'm a cloud computing student at Sheridan College with hands-on experience across AWS, Azure, and Google Cloud. I don't just study the theory — I build real things with it.</p>
+          <p>From serverless APIs on AWS to CI/CD pipelines with Docker, I bring a developer-first mindset to cloud engineering. I care about automation, scalability, and infrastructure that lasts.</p>
+        </div>
+        <div style="margin-top:20px;">
+          <div style="font-size:0.65rem;color:var(--text-dim);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:10px;">AWS Educate Badges · 9 earned</div>
+          <div class="badge-row">
+            <span class="badge-pill">Serverless</span>
+            <span class="badge-pill">Cloud Ops</span>
+            <span class="badge-pill">Security</span>
+            <span class="badge-pill">Networking</span>
+            <span class="badge-pill">Databases</span>
+            <span class="badge-pill">Storage</span>
+            <span class="badge-pill">Compute</span>
+            <span class="badge-pill">Generative AI</span>
+            <span class="badge-pill">Cloud 101</span>
+          </div>
+        </div>
+      </div>
+      <div class="about-cards">
+        <div class="about-card"><div class="card-icon">☁️</div><div class="card-title">Cloud Platforms</div><div class="card-text">AWS, GCP, Azure — multi-cloud from day one</div></div>
+        <div class="about-card"><div class="card-icon">⚙️</div><div class="card-title">DevOps</div><div class="card-text">Docker, Kubernetes, CI/CD pipelines</div></div>
+        <div class="about-card"><div class="card-icon">🖥️</div><div class="card-title">Full Stack</div><div class="card-text">End-to-end web development</div></div>
+        <div class="about-card"><div class="card-icon">🔐</div><div class="card-title">Security</div><div class="card-text">IAM, firewall config, hardening</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<div class="section-wrap" id="skills">
+  <div class="section-box reveal">
+    <div class="section-label">Technical Skills</div>
+    <h2 class="section-title">The stack I work with</h2>
+    <div class="skills-grid">
+      <div class="skill-category"><div class="skill-cat-title">☁️ Cloud & AWS</div><div class="skill-tags"><span class="skill-tag">S3</span><span class="skill-tag">Lambda</span><span class="skill-tag">API Gateway</span><span class="skill-tag">Amplify</span><span class="skill-tag">Bedrock</span><span class="skill-tag">DynamoDB</span><span class="skill-tag">CloudFront</span><span class="skill-tag">IAM</span><span class="skill-tag">Google Cloud</span><span class="skill-tag">Azure</span></div></div>
+      <div class="skill-category"><div class="skill-cat-title">🛠️ DevOps</div><div class="skill-tags"><span class="skill-tag">Docker</span><span class="skill-tag">Kubernetes</span><span class="skill-tag">CI/CD</span><span class="skill-tag">VirtualBox</span><span class="skill-tag">Vagrant</span><span class="skill-tag">Linux</span><span class="skill-tag">Bash</span><span class="skill-tag">Shell Scripting</span></div></div>
+      <div class="skill-category"><div class="skill-cat-title">💻 Development</div><div class="skill-tags"><span class="skill-tag">Python</span><span class="skill-tag">JavaScript</span><span class="skill-tag">C#</span><span class="skill-tag">HTML/CSS</span><span class="skill-tag">React</span><span class="skill-tag">Angular</span><span class="skill-tag">ASP.NET MVC</span><span class="skill-tag">REST APIs</span></div></div>
+      <div class="skill-category"><div class="skill-cat-title">🗄️ Data & Tools</div><div class="skill-tags"><span class="skill-tag">SQL</span><span class="skill-tag">T-SQL</span><span class="skill-tag">NoSQL</span><span class="skill-tag">Hadoop</span><span class="skill-tag">Spark</span><span class="skill-tag">Postman</span><span class="skill-tag">Git</span><span class="skill-tag">GitHub</span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- EXPERIENCE -->
+<div class="section-wrap" id="experience">
+  <div class="section-box reveal">
+    <div class="section-label">Experience</div>
+    <h2 class="section-title">Where I've worked</h2>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="tl-card">
+          <div class="tl-top">
+            <div><div class="tl-role">Full Stack Developer Intern</div><div class="tl-company">Samskrita Bharati · Remote</div></div>
+            <div class="tl-date">May – Aug 2025</div>
+          </div>
+          <ul class="tl-points">
+            <li>Built full stack features for internal and public-facing web tools using HTML, CSS, JavaScript and backend APIs</li>
+            <li>Implemented UI components and fixed layout bugs based on GitHub issues, improving usability</li>
+            <li>Collaborated via branches, pull requests, and code reviews to ship features consistently</li>
+            <li>Wrote technical documentation to streamline onboarding for future contributors</li>
+          </ul>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="tl-card">
+          <div class="tl-top">
+            <div><div class="tl-role">Help Desk Technician</div><div class="tl-company">Pearson Manufacturing · Mississauga, ON</div></div>
+            <div class="tl-date">Jun – Dec 2023</div>
+          </div>
+          <ul class="tl-points">
+            <li>Installed and maintained 10+ systems serving 100+ end-users across the org</li>
+            <li>Resolved technical issues within 2 hours average, reducing downtime by 30%</li>
+            <li>Implemented firewall configurations and security updates, reducing threats by 40%</li>
+            <li>Conducted training sessions for 50+ staff, boosting productivity org-wide</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROJECTS -->
+<div class="section-wrap" id="projects">
+  <div class="section-box reveal">
+    <div class="section-label">Projects</div>
+    <h2 class="section-title">Things I've built</h2>
+    <div class="projects-grid">
+      <div class="project-card" onclick="openModal(0)"><div class="project-num">01</div><div class="project-tags"><span class="project-tag">AWS</span><span class="project-tag">Serverless</span></div><div class="project-title">Weather App API</div><div class="project-desc">RESTful API on AWS S3, Amplify, API Gateway, and Lambda for real-time weather data.</div></div>
+      <div class="project-card" onclick="openModal(1)"><div class="project-num">02</div><div class="project-tags"><span class="project-tag">Docker</span><span class="project-tag">DevOps</span></div><div class="project-title">CI/CD Pipeline with Docker</div><div class="project-desc">Full Docker-based pipeline automating build, test, and deployment end to end.</div></div>
+      <div class="project-card" onclick="openModal(2)"><div class="project-num">03</div><div class="project-tags"><span class="project-tag">C#</span><span class="project-tag">.NET MVC</span></div><div class="project-title">FlexiFit Gym Platform</div><div class="project-desc">Web-based MVC .NET platform for gym memberships, workouts, and class registration.</div></div>
+      <div class="project-card" onclick="openModal(3)"><div class="project-num">04</div><div class="project-tags"><span class="project-tag">C#</span><span class="project-tag">Xamarin</span></div><div class="project-title">Knight Tour Visualizer</div><div class="project-desc">Android app visualizing chess knight movements on a custom board.</div></div>
+      <div class="project-card" onclick="openModal(4)" style="border-color:var(--purple-border);background:rgba(139,92,246,0.04);"><div class="project-num">05</div><div class="project-tags"><span class="project-tag">AWS</span><span class="project-tag">AI</span><span class="project-tag">⚡ Live</span></div><div class="project-title">Interactive Resume on AWS</div><div class="project-desc">This site — cloud-native resume where recruiters chat with AI via Bedrock.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeOutside(event)">
+  <div class="modal">
+    <div class="modal-header">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div class="modal-tags" id="m-tags"></div>
+      <div class="modal-title" id="m-title"></div>
+    </div>
+    <div class="modal-video"><div class="play-btn">▶</div><span>Demo video coming soon</span></div>
+    <div class="modal-body">
+      <p class="modal-desc" id="m-desc"></p>
+      <ul class="modal-points" id="m-points"></ul>
+    </div>
+  </div>
+</div>
+
+<!-- CERTIFICATIONS — real certs only -->
+<div class="section-wrap" id="certifications">
+  <div class="section-box reveal">
+    <div class="section-label">Certifications</div>
+    <h2 class="section-title">In progress & planned</h2>
+    <p class="certs-note">Currently pursuing AWS professional certifications. <span>9 AWS Educate training badges</span> already earned (Serverless, Security, Networking, Compute + more).</p>
+    <div class="real-certs">
+      <div class="real-cert">
+        <div class="cert-icon-box">🏗️</div>
+        <div>
+          <div class="cert-name">AWS Solutions Architect Associate</div>
+          <div class="cert-meta">Amazon Web Services</div>
+          <div class="cert-status planned">⏳ In Progress</div>
+        </div>
+      </div>
+      <div class="real-cert">
+        <div class="cert-icon-box">🔐</div>
+        <div>
+          <div class="cert-name">AWS Security Specialty</div>
+          <div class="cert-meta">Amazon Web Services</div>
+          <div class="cert-status planned">⏳ Planned</div>
+        </div>
+      </div>
+      <div class="real-cert">
+        <div class="cert-icon-box">☁️</div>
+        <div>
+          <div class="cert-name">AWS Cloud Practitioner</div>
+          <div class="cert-meta">Amazon Web Services</div>
+          <div class="cert-status planned">⏳ Planned</div>
+        </div>
+      </div>
+      <div class="real-cert">
+        <div class="cert-icon-box">⚙️</div>
+        <div>
+          <div class="cert-name">AWS DevOps Engineer Professional</div>
+          <div class="cert-meta">Amazon Web Services</div>
+          <div class="cert-status planned">⏳ Planned</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- EDUCATION -->
+<div class="section-wrap" id="education">
+  <div class="section-box reveal">
+    <div class="section-label">Education</div>
+    <h2 class="section-title">Academic background</h2>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <div class="edu-degree">Honours Bachelor of Computer Science — Cloud Computing Specialty</div>
+        <div class="edu-school">Sheridan College · Oakville, ON</div>
+        <div class="edu-date">Jan 2023 – 2026 (Expected)</div>
+        <div class="edu-gpa">⭐ GPA: 3.5</div>
+        <div class="edu-notes">Cloud projects: CI/CD Pipeline with Docker, Scalable Web Service, Private Cloud Implementation. Agile development focused.</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-degree">Ontario Secondary School Diploma</div>
+        <div class="edu-school">Centre Dufferin District High School · Shelburne, ON</div>
+        <div class="edu-date">Sep 2021 – Jun 2022</div>
+        <div class="edu-gpa">⭐ GPA: 3.8</div>
+        <div class="edu-notes">Honor Roll Recipient for Academic Excellence.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div class="section-wrap" id="contact" style="padding-bottom:48px;">
+  <div class="section-box reveal">
+    <div class="contact-inner">
+      <div class="section-label" style="justify-content:center;">Contact</div>
+      <h2 class="section-title" style="text-align:center;">Let's work together</h2>
+      <p style="color:var(--text-muted);font-size:0.84rem;line-height:1.8;">Actively looking for cloud engineering and DevOps roles.<br/>Open to full-time, internships, and co-op opportunities.</p>
+      <div class="contact-links">
+        <a href="/cdn-cgi/l/email-protection#e4978d8a838f85898588d2d3d4a48389858d88ca878b89" class="contact-link">✉️ Email</a>
+        <a href="https://linkedin.com/in/kamaldeep-multani-singh" target="_blank" class="contact-link">💼 LinkedIn</a>
+        <a href="https://github.com/KamalSinghMultani" target="_blank" class="contact-link">🐙 GitHub</a>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-text">Built by <span>Kamaldeep Singh</span> · Hosted on AWS S3 + CloudFront</div>
+  <div class="visitor-badge">👀 Visitors: <b id="vc">—</b></div>
+</footer>
+
+<!-- CHAT -->
+<button id="chat-toggle" onclick="toggleChat()">
+  <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/></svg>
+</button>
+<div id="chat-window">
+  <div class="chat-header">
+    <div class="chat-avatar">🤖</div>
+    <div style="flex:1"><div class="chat-header-name">Kamal's AI Assistant</div><div class="chat-status"><span class="status-dot"></span>Online · Ask me anything</div></div>
+    <button class="chat-close" onclick="toggleChat()">✕</button>
+  </div>
+  <div class="chat-messages" id="chat-messages">
+    <div class="msg bot"><div class="msg-bubble">👋 Hi! I'm an AI assistant for Kamaldeep's resume. Ask me anything about his skills, experience, or why you should hire him!</div></div>
+  </div>
+  <div class="chat-chips" id="chat-chips">
+    <button class="chip" onclick="sendChip(this)">AWS experience?</button>
+    <button class="chip" onclick="sendChip(this)">Good for DevOps?</button>
+    <button class="chip" onclick="sendChip(this)">Why hire him?</button>
+    <button class="chip" onclick="sendChip(this)">His certifications?</button>
+  </div>
+  <div class="chat-input-row">
+    <input class="chat-input" id="chat-input" placeholder="Ask about Kamal..." onkeydown="if(event.key==='Enter')sendMessage()"/>
+    <button class="chat-send" onclick="sendMessage()"><svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg></button>
+  </div>
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+function goTo(id){const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});}
+
+// CURSOR
+const cur=document.getElementById('cursor'),ring=document.getElementById('cursorRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx-6+'px';cur.style.top=my-6+'px';});
+(function loop(){rx+=(mx-rx)*0.12;ry+=(my-ry)*0.12;ring.style.left=rx-18+'px';ring.style.top=ry-18+'px';requestAnimationFrame(loop);})();
+document.querySelectorAll('a,button,.chip,.project-card,.about-card,.skill-category,.real-cert,.edu-card,.contact-link').forEach(el=>{
+  el.addEventListener('mouseenter',()=>cur.style.transform='scale(2.5)');
+  el.addEventListener('mouseleave',()=>cur.style.transform='scale(1)');
+});
+
+// REVEAL
+const revObs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible');}),{threshold:0.08});
+document.querySelectorAll('.reveal').forEach(el=>revObs.observe(el));
+
+// TIMELINE
+const tlObs=new IntersectionObserver(e=>e.forEach((x,i)=>{if(x.isIntersecting)setTimeout(()=>x.target.classList.add('tl-visible'),i*200);}),{threshold:0.15});
+document.querySelectorAll('.timeline-item').forEach(el=>tlObs.observe(el));
+
+// PROJECT CARDS STAGGER
+const pcObs=new IntersectionObserver(e=>e.forEach((x,i)=>{if(x.isIntersecting)setTimeout(()=>x.target.classList.add('pc-visible'),i*90);}),{threshold:0.05});
+document.querySelectorAll('.project-card').forEach(el=>pcObs.observe(el));
+
+// MODAL DATA
+const projs=[
+  {title:'Weather App API',tags:['AWS','Serverless','Lambda','API Gateway','S3'],desc:'A fully serverless RESTful API built on AWS that delivers real-time weather data. Uses S3 for storage, Amplify for frontend hosting, API Gateway as the endpoint, and Lambda for business logic.',points:['Designed serverless architecture with zero server management overhead','Integrated real-time weather data via third-party API calls','Used AWS Amplify for seamless frontend deployment','API Gateway handles routing, throttling, and auth automatically']},
+  {title:'CI/CD Pipeline with Docker',tags:['Docker','DevOps','CI/CD','Automation'],desc:'End-to-end CI/CD pipeline using Docker containers to automate every stage of the software delivery process — from code commit to deployment.',points:['Automated build, test, and deploy stages in a single pipeline','Containerized application ensures consistent environments everywhere','Reduced manual deployment errors to zero','Implemented rollback strategy for failed deployments']},
+  {title:'FlexiFit Gym Platform',tags:['C#','ASP.NET MVC','.NET','SQL Server'],desc:'A full-featured web application built with ASP.NET MVC where users browse gym memberships, register for fitness classes, and manage subscriptions.',points:['Clean MVC architecture with proper separation of concerns','Responsive UI with dynamic class scheduling system','SQL Server database for member and class management','Role-based access control for admin and member users']},
+  {title:'Knight Tour Visualizer',tags:['C#','Xamarin','Android','Algorithm'],desc:'A mobile application deployed on Android via Xamarin that visually demonstrates the Knight Tour problem — a classic chess algorithm challenge.',points:["Implemented Warnsdorff's heuristic for efficient path finding",'Real-time board animation showing each knight movement','Custom inputs for board size and starting position','Deployed and tested on Xamarin Android Emulator']},
+  {title:'Interactive Resume on AWS ⚡',tags:['AWS','Bedrock','Lambda','DynamoDB','CloudFront'],desc:"This site — a cloud-native interactive resume hosted entirely on AWS. Recruiters chat with an AI assistant powered by Amazon Bedrock that answers questions about Kamal's experience in real time.",points:['S3 + CloudFront for fast global static hosting with CDN','Lambda + API Gateway for fully serverless chat backend','Amazon Bedrock (Claude) as the AI reasoning engine','DynamoDB logs every recruiter question for analytics','Route 53 + ACM for custom domain and HTTPS']},
+];
+function openModal(i){
+  const p=projs[i];
+  document.getElementById('m-title').textContent=p.title;
+  document.getElementById('m-tags').innerHTML=p.tags.map(t=>`<span class="modal-tag">${t}</span>`).join('');
+  document.getElementById('m-desc').textContent=p.desc;
+  document.getElementById('m-points').innerHTML=p.points.map(pt=>`<li>${pt}</li>`).join('');
+  document.getElementById('modal-overlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(){document.getElementById('modal-overlay').classList.remove('open');document.body.style.overflow='';}
+function closeOutside(e){if(e.target===document.getElementById('modal-overlay'))closeModal();}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+
+// CHAT
+let chatOpen=false;
+function toggleChat(){chatOpen=!chatOpen;document.getElementById('chat-window').classList.toggle('open',chatOpen);}
+function openChat(){chatOpen=true;document.getElementById('chat-window').classList.add('open');}
+function sendChip(btn){
+  document.getElementById('chat-chips').style.display='none';
+  addMsg(btn.textContent,'user');showTyping();
+  setTimeout(()=>respond(btn.textContent),1200);
+}
+function sendMessage(){
+  const inp=document.getElementById('chat-input');const t=inp.value.trim();if(!t)return;
+  inp.value='';document.getElementById('chat-chips').style.display='none';
+  addMsg(t,'user');showTyping();setTimeout(()=>respond(t),1200);
+}
+function addMsg(text,type){
+  const msgs=document.getElementById('chat-messages');
+  const d=document.createElement('div');d.className='msg '+type;
+  d.innerHTML='<div class="msg-bubble">'+text+'</div>';
+  msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;
+}
+function showTyping(){
+  const msgs=document.getElementById('chat-messages');
+  const d=document.createElement('div');d.className='msg bot';d.id='typing-ind';
+  d.innerHTML='<div class="msg-bubble"><div class="typing"><span></span><span></span><span></span></div></div>';
+  msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;
+}
+function removeTyping(){const t=document.getElementById('typing-ind');if(t)t.remove();}
+const res={
+  aws:"Kamal has real AWS experience — built a serverless Weather App using S3, Amplify, API Gateway, and Lambda. He also holds 9 AWS Educate training badges and is actively working toward AWS Solutions Architect Associate! 🏅",
+  devops:"Absolutely! Kamal built a Docker-based CI/CD pipeline from scratch, has Kubernetes experience, and is comfortable with Linux, Bash scripting, and automation. DevOps is one of his core strengths.",
+  hire:"Kamal brings a rare combo: AWS knowledge, full stack dev skills, 9 AWS badges, and real work experience. He reduced downtime 30% and security threats 40% at Pearson Manufacturing. GPA 3.5 in Cloud Computing. 💪",
+  proj:"He's built 5 projects: a serverless AWS Weather API, Docker CI/CD pipeline, FlexiFit .NET gym platform, Knight Tour Xamarin app, and this interactive resume. Click any card to see full details!",
+  cert:"Kamal earned 9 AWS Educate badges covering Serverless, Cloud Ops, Security, Networking, Databases, Storage, Compute, Generative AI, and Cloud 101. He's now pursuing AWS Solutions Architect Associate. 🎯",
+  default:"Great question! Kamal is a cloud computing student with AWS experience, full stack skills, 9 AWS badges, and real work history. Ask me about a specific skill, project, or certification!"
+};
+function respond(text){
+  removeTyping();
+  const t=text.toLowerCase();
+  let r=res.default;
+  if(t.includes('aws')||t.includes('cloud')||t.includes('amazon'))r=res.aws;
+  else if(t.includes('devops')||t.includes('docker')||t.includes('ci'))r=res.devops;
+  else if(t.includes('hire')||t.includes('why')||t.includes('fit')||t.includes('stand'))r=res.hire;
+  else if(t.includes('project')||t.includes('built')||t.includes('build
